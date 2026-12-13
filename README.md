@@ -23,7 +23,7 @@
 `localhost:8000`.
 
 ```bash
-git clone [URL репозиторію]
+git clone git clone https://github.com/Vasylynahel/carwash-booking-web.git
 cd carwash-booking-web
 npm install
 cp .env.example .env     # за потреби поправити адреси API та Socket.io
@@ -169,14 +169,14 @@ CI/CD: `.github/workflows/deploy.yml` на кожен push і pull request за�
 та збірку; розгортання на Vercel виконується лише з гілки `main` після їх успіху. Потрібні секрети
 репозиторію: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
 
-Посилання: [адреса розгорнутого клієнта] · [адреса API].
+Посилання: https://carwash-booking-web.vercel.app · https://carwash-booking-api-fcrc.onrender.com
 
 ### Продуктивність
 
-Виміряні значення Lighthouse на розгорнутій версії (заповнити після розгортання):
+Виміряні значення Lighthouse на розгорнутій версії:
 
-- Performance / Accessibility / Best Practices / SEO: [значення]
-- LCP: [значення], INP: [значення], CLS: [значення]
+- Performance / Accessibility / Best Practices / SEO: 99 / 94 / 100 / 100
+- LCP: 1.7s , INP: - , CLS: 0.064
 
 Розмір початкового завантаження після розбиття коду: основний пакет ≈ 128 КБ (gzip).
 Recharts і Tiptap потрапляють лише у власні chunk-и вкладок кабінету.

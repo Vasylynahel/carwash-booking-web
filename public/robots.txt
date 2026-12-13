@@ -4,4 +4,4 @@ Disallow: /dashboard
 Disallow: /cars
 Disallow: /profile
 
-Sitemap: https://your-app.vercel.app/sitemap.xml
+Sitemap: https://carwash-booking-web.vercel.app/sitemap.xml
