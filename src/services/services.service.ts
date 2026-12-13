@@ -25,7 +25,7 @@ export const servicesService = {
     return data;
   },
   update: async (id: number, payload: ServiceFormData) => {
-    const { data } = await api.put<Service>(`/services/${id}`, payload);
+    const { data } = await api.patch<Service>(`/services/${id}`, payload);
     return data;
   },
   remove: async (id: number) => {

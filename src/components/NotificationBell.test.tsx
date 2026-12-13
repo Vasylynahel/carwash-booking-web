@@ -32,12 +32,15 @@ test('подія notification збільшує лічильник, клік по
   expect(screen.getByRole('button', { name: /непрочитаних 0/ })).toBeInTheDocument();
 
   act(() =>
-    fake.emit('notification', { title: 'Запис підтверджено', message: 'Ваш візит о 10:00' })
+    fake.emit('notification', {
+      id: null,
+      data: { type: 'booking_created', priority: 'normal', message: 'Ваш візит о 10:00' },
+    })
   );
   expect(screen.getByRole('button', { name: /непрочитаних 1/ })).toBeInTheDocument();
 
   await user.click(screen.getByRole('button', { name: /Сповіщення/ }));
-  await user.click(screen.getByText('Запис підтверджено'));
+  await user.click(screen.getByText('Новий запис'));
   expect(screen.getByRole('button', { name: /непрочитаних 0/ })).toBeInTheDocument();
 });
 

@@ -27,7 +27,7 @@ api.interceptors.response.use(
         useAuthStore.getState().logout();
       }
       error.message = error.response
-        ? parseApiError(error.response.data?.detail)
+        ? parseApiError(error.response.data?.error ?? error.response.data?.detail)
         : 'Немає зв’язку із сервером';
     }
     return Promise.reject(error);

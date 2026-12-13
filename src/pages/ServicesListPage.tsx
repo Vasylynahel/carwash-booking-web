@@ -32,9 +32,9 @@ export default function ServicesListPage() {
   const debouncedSearch = useDebounce(search);
 
   // Сервер повідомив про зміни: список перезавантажується з актуальними даними
-  useSocketEvent('services:changed', () =>
-    queryClient.invalidateQueries({ queryKey: ['services'] })
-  );
+  useSocketEvent<{ data: { entity: string } }>('catalog:changed', ({ data }) => {
+    if (data.entity === 'service') void queryClient.invalidateQueries({ queryKey: ['services'] });
+  });
 
   // Ключ містить усі параметри: зміна сторінки, пошуку чи сортування сама запускає новий запит
   const { data, isPending, isError, error } = useQuery({

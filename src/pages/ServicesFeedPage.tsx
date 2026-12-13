@@ -25,9 +25,9 @@ export default function ServicesFeedPage() {
     });
 
   // Нова послуга чи зміна ціни на сервері: перезавантажуємо стрічку
-  useSocketEvent('services:changed', () =>
-    queryClient.invalidateQueries({ queryKey: ['services'] })
-  );
+  useSocketEvent<{ data: { entity: string } }>('catalog:changed', ({ data }) => {
+    if (data.entity === 'service') void queryClient.invalidateQueries({ queryKey: ['services'] });
+  });
 
   const sentinel = useIntersection<HTMLDivElement>(
     () => void fetchNextPage(),

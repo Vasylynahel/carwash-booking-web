@@ -22,7 +22,7 @@ export const carsService = {
     return data;
   },
   update: async (id: number, payload: CarFormData) => {
-    const { data } = await api.put<Car>(`/cars/${id}`, payload);
+    const { data } = await api.patch<Car>(`/cars/${id}`, payload);
     return data;
   },
   remove: async (id: number) => {

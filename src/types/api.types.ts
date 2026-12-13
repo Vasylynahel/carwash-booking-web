@@ -1,6 +1,6 @@
 export type Role = 'client' | 'master' | 'admin';
 
-export type BookingStatus = 'scheduled' | 'in_progress' | 'done' | 'cancelled';
+export type BookingStatus = 'planned' | 'in_progress' | 'done' | 'cancelled';
 
 export interface User {
   id: number;

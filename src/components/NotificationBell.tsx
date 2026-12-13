@@ -4,11 +4,18 @@ import { selectUnreadCount, useNotificationsStore } from '@/stores/notifications
 import { useSocketEvent } from '@/hooks/useSocketEvent';
 import { formatDateTime } from '@/utils/format';
 
-interface NotificationPayload {
-  type?: 'info' | 'success' | 'warning' | 'error';
-  title?: string;
-  message: string;
+// Сервер загортає кожну подію в конверт { id, data }, дані сповіщення лежать у data
+interface NotificationEnvelope {
+  id: number | null;
+  data: { type: string; priority: string; message: string };
 }
+
+const TITLES: Record<string, string> = {
+  booking_created: 'Новий запис',
+  booking_status: 'Зміна статусу',
+  booking_cancelled: 'Запис скасовано',
+  master_assigned: 'Призначено майстра',
+};
 
 export default function NotificationBell() {
   const [isOpen, setIsOpen] = useState(false);
@@ -17,8 +24,12 @@ export default function NotificationBell() {
   const { add, markAsRead, markAllAsRead } = useNotificationsStore.getState();
 
   // Сервер шле 'notification' в особисту кімнату користувача (user:<id>)
-  useSocketEvent<NotificationPayload>('notification', (data) => {
-    add({ type: data.type ?? 'info', title: data.title ?? 'Сповіщення', message: data.message });
+  useSocketEvent<NotificationEnvelope>('notification', ({ data }) => {
+    add({
+      type: data.priority === 'high' ? 'warning' : 'info',
+      title: TITLES[data.type] ?? 'Сповіщення',
+      message: data.message,
+    });
     toast(data.message, { icon: '🔔' });
   });
 
