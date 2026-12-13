@@ -20,7 +20,7 @@
 `localhost:8000`.
 
 ```bash
-git clone git clone https://github.com/Vasylynahel/carwash-booking-web.git
+git clone https://github.com/Vasylynahel/carwash-booking-web.git
 git checkout lab4
 cd carwash-booking-web
 npm install
