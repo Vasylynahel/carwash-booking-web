@@ -20,7 +20,8 @@
 `localhost:8000`.
 
 ```bash
-git clone [URL репозиторію]
+git clone git clone https://github.com/Vasylynahel/carwash-booking-web.git
+git checkout lab5
 cd carwash-booking-web
 npm install
 cp .env.example .env     # за потреби поправити адресу API
