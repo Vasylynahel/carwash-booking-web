@@ -35,6 +35,13 @@ const sections = [
     roles: ['client', 'master', 'admin'],
   },
   {
+   to: '/booking',
+   title: 'Записатися',
+   text: 'Перелік послуг, тривалість і вартість',
+   roles: ['client', 'master', 'admin'],
+  },
+
+  {
     to: '/catalog',
     title: 'Каталог',
     text: 'Усі послуги однією стрічкою',

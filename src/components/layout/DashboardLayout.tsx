@@ -22,6 +22,7 @@ const navItems: NavItem[] = [
   { to: '/dashboard', label: 'Огляд' },
   { to: '/cars', label: 'Мої автомобілі', roles: ['client'] },
   { to: '/services', label: 'Послуги' },
+  { to: '/booking', label: 'Записатися', roles: ['client'] },
   { to: '/catalog', label: 'Каталог' },
   { to: '/profile', label: 'Профіль' },
 ];

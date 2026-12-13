@@ -5,6 +5,7 @@ import ProtectedRoute from '@/components/ProtectedRoute';
 import Loading from '@/components/common/Loading';
 import HomePage from '@/pages/HomePage';
 import NotFoundPage from '@/pages/NotFoundPage';
+import BookingPage from '@/pages/BookingPage';
 
 // Кожна lazy-сторінка потрапляє в окремий файл (chunk) і вантажиться лише за потреби.
 // В основному пакеті лишається лише головна. Кабінет (із Socket.io) і форми (Zod, React Hook Form)
@@ -75,6 +76,12 @@ export default function App() {
                 </ProtectedRoute>
               }
             />
+	    <Route
+              path="booking"
+              element={<BookingPage/>
+              }
+            />
+
             <Route
               path="cars/create"
               element={
