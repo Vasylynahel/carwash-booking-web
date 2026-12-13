@@ -20,7 +20,8 @@
 `localhost:8000`.
 
 ```bash
-git clone [URL репозиторію]
+git clone git clone https://github.com/Vasylynahel/carwash-booking-web.git
+git checkout lab4
 cd carwash-booking-web
 npm install
 cp .env.example .env     # за потреби поправити адресу API
@@ -70,10 +71,6 @@ src/
 **Рівень 3:** змінні середовища для різних режимів, типи відповідей API, interceptors Axios,
 Error Boundary, псевдонім `@/`, функції форматування, темна тема з перемикачем.
 
-## Скріншоти
-
-[Додати: головна (світла й темна тема), головна на телефоні з відкритим меню, сторінка 404]
-
 ## Автор
 
-[Ім'я, група]
+Ільчук Василина
